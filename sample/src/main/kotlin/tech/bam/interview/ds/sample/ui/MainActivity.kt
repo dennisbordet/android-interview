@@ -17,6 +17,8 @@ import org.koin.androidx.compose.KoinAndroidContext
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.annotation.KoinExperimentalAPI
 import tech.bam.interview.ds.sample.ui.home.HomeScreen
+import tech.bam.interview.ds.sample.ui.showroom.shape.circle.CircleElementShowroomScreen
+import tech.bam.interview.ds.sample.ui.showroom.shape.square.SquareElementShowroomScreen
 import tech.bam.interview.ds.theme.DSTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,6 +33,12 @@ class MainActivity : ComponentActivity() {
                 ) {
                     composable(HomeScreen.route) {
                         HomeScreen(navHostController, koinViewModel())
+                    }
+                    composable(CircleElementShowroomScreen.route) {
+                        CircleElementShowroomScreen(navHostController, koinViewModel())
+                    }
+                    composable(SquareElementShowroomScreen.route) {
+                        SquareElementShowroomScreen(navHostController, koinViewModel())
                     }
                 }
             }

@@ -20,6 +20,9 @@ class HomeViewModel : BaseViewModel<HomeState, HomeAction, HomeEffect>() {
     }
 
     override suspend fun actionReducer(uiAction: HomeAction) {
-        // No action to handle
+        when (uiAction) {
+            HomeAction.OnCircleShapeShowroomClick -> triggerEffect(HomeEffect.NavigateToCircleShapeShowroom)
+            HomeAction.OnSquareShapeShowroomClick -> triggerEffect(HomeEffect.NavigateToSquareShapeShowroom)
+        }
     }
 }
