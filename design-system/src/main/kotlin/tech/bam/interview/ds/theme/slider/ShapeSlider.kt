@@ -34,7 +34,7 @@ fun ShapeSlider(
                 top = 8.dp,
                 start = 16.dp,
                 end = 16.dp,
-                bottom =,
+                bottom = spacer,
             ),
             text = "Shape slider",
             style = DSTheme.textStyles.textDefault1,
@@ -59,13 +59,13 @@ fun ShapeSlider(
                     load()
                     CircularProgressIndicator(color = DSTheme.colors.content.primary)
                 }
-                if (i == list.size - 1 && slider == Slider.LoadingError) {
-                    Text("Error loading more")
-                }
-                if (i == list.size - 1 && slider == Slider.FullyLoaded) {
-                    Text("Fully loaded")
-                }
                 if (i == list.size - 1) {
+                    if (i == list.size - 1 && slider == Slider.LoadingError) {
+                        Text("Error loading more")
+                    }
+                    if (i == list.size - 1 && slider == Slider.FullyLoaded) {
+                        Text("Fully loaded")
+                    }
                     Spacer(Modifier.width(16.dp))
                 }
             }
