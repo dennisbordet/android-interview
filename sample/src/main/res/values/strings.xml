@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">DS Sample</string>
+    <string name="lorem_ipsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sodales laoreet commodo. Phasellus a purus eu risus elementum consequat. Aenean eu elit ut nunc convallis laoreet non ut libero.</string>
+</resources>
