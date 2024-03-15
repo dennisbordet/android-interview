@@ -41,6 +41,7 @@ object HomeScreen : UiScreen<HomeViewModel> {
                 }
 
                 HomeState.Loaded -> HomeScreenContent(
+                    navHostController = navHostController,
                     onCircleShapeShowroomClick = { viewModel.triggerAction(HomeAction.OnCircleShapeShowroomClick) },
                     onSquareShapeShowroomClick = { viewModel.triggerAction(HomeAction.OnSquareShapeShowroomClick) },
                 )
@@ -61,6 +62,7 @@ object HomeScreen : UiScreen<HomeViewModel> {
 
 @Composable
 private fun HomeScreenContent(
+    navHostController: NavHostController,
     onCircleShapeShowroomClick: () -> Unit,
     onSquareShapeShowroomClick: () -> Unit,
 ) {
@@ -70,6 +72,9 @@ private fun HomeScreenContent(
         }
         Button(onClick = onCircleShapeShowroomClick) {
             Text("Go to circle showroom")
+        }
+        Button(onClick = { navHostController.navigate("shapeSlider") }) {
+            Text("Go to shape slider showroom")
         }
     }
 }

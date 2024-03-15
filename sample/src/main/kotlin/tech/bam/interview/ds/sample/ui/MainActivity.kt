@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.toArgb
@@ -39,6 +40,9 @@ class MainActivity : ComponentActivity() {
                     }
                     composable(SquareElementShowroomScreen.route) {
                         SquareElementShowroomScreen(navHostController, koinViewModel())
+                    }
+                    composable("shapeSlider") {
+                        Text(text = "")
                     }
                 }
             }
