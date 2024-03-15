@@ -4,4 +4,6 @@ enum class Slider {
     FullyLoaded,
     PartiallyLoaded,
     LoadingError,
+    Idle,
+    Loading,
 }
