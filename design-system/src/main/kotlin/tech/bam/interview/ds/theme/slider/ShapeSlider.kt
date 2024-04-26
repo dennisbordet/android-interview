@@ -28,42 +28,39 @@ fun ShapeSlider(
 ) {
     Column {
         val paddingTop = 8.dp
-        val spacer = 16.dp
         Text(
             modifier = Modifier.padding(
                 top = 8.dp,
                 start = 16.dp,
                 end = 16.dp,
-                bottom = spacer,
+                bottom = 16.dp,
             ),
             text = "Shape slider",
             style = DSTheme.textStyles.textDefault1,
         )
         LazyRow(verticalAlignment = Alignment.CenterVertically) {
-            itemsIndexed(list) { i, it ->
-                var elm = it
+            itemsIndexed(list) { i, elm ->
                 if (i == 0) {
                     Spacer(modifier = Modifier.width(16.dp))
                 }
-                val onClick = { onClick(i, elm) }
-                Box(Modifier.padding(vertical = 8.dp),) {
+                Box(Modifier.padding(vertical = 8.dp)) {
                     if (elm is ShapeElement.Circle) {
-                        CircleElement(element = it as ShapeElement.Circle, onClick = { onClick() })
+                        CircleElement(element = elm as ShapeElement.Circle, onClick = { onClick(i, elm) })
                     }
                     if (elm is ShapeElement.Square) {
-                        SquareElement(element = it as ShapeElement.Square, onClick = { onClick() })
+                        SquareElement(element = elm as ShapeElement.Square, onClick = { onClick(i, elm) })
                     }
                 }
                 Spacer(Modifier.width(16.dp))
-                if (i == list.size - 1 && slider == Slider.PartiallyLoaded) {
-                    load()
-                    CircularProgressIndicator(color = DSTheme.colors.content.primary)
-                }
                 if (i == list.size - 1) {
-                    if (i == list.size - 1 && slider == Slider.LoadingError) {
+                    if (slider == Slider.PartiallyLoaded) {
+                        load()
+                        CircularProgressIndicator(color = DSTheme.colors.content.primary)
+                    }
+                    if (slider == Slider.LoadingError) {
                         Text("Error loading more")
                     }
-                    if (i == list.size - 1 && slider == Slider.FullyLoaded) {
+                    if (slider == Slider.FullyLoaded) {
                         Text("Fully loaded")
                     }
                     Spacer(Modifier.width(16.dp))
@@ -73,7 +70,7 @@ fun ShapeSlider(
     }
 }
 
-@Preview
+@Preview(widthDp = 600)
 @Composable
 fun ShapeSliderPreview() {
     DSTheme {
