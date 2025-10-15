@@ -31,7 +31,7 @@ data class DSColors(
             content = Content(
                 primary = Color(0xFFFAFAFF),
                 secondary = Color(0xFFB6B5BD),
-                tertiary = Color(0xFF73727D),
+                tertiary = Color(0xFF73727F),
             ),
         )
     }

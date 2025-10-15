@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.toArgb
@@ -17,6 +18,7 @@ import org.koin.androidx.compose.KoinAndroidContext
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.annotation.KoinExperimentalAPI
 import tech.bam.interview.ds.sample.ui.home.HomeScreen
+import tech.bam.interview.ds.sample.ui.showroom.ShapeSliderShowroom
 import tech.bam.interview.ds.sample.ui.showroom.shape.circle.CircleElementShowroomScreen
 import tech.bam.interview.ds.sample.ui.showroom.shape.square.SquareElementShowroomScreen
 import tech.bam.interview.ds.theme.DSTheme
@@ -39,6 +41,9 @@ class MainActivity : ComponentActivity() {
                     }
                     composable(SquareElementShowroomScreen.route) {
                         SquareElementShowroomScreen(navHostController, koinViewModel())
+                    }
+                    composable("shapeSlider") {
+                        ShapeSliderShowroom(navHostController)
                     }
                 }
             }
